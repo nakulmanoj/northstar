@@ -78,17 +78,6 @@ if "pipeline" not in st.session_state:
 if "ingest_pipeline" not in st.session_state:
     st.session_state.ingest_pipeline = IngestPipeline()
 
-# Auto-seed sample documents on fresh deployments
-if "seeded" not in st.session_state:
-    st.session_state.seeded = True
-    try:
-        if VectorStore().count() == 0:
-            samples_dir = root_dir / "samples"
-            if samples_dir.exists():
-                st.session_state.ingest_pipeline.ingest_directory(samples_dir)
-    except Exception:
-        pass
-
 # Helper stats functions
 def get_stats():
     try:
@@ -150,6 +139,18 @@ with st.sidebar:
 
     if st.button("Clear Chat History"):
         st.session_state.messages = []
+        st.rerun()
+
+    if st.button("Clear Knowledge Base"):
+        try:
+            VectorStore().reset()
+            ms = MetadataStore()
+            for doc in ms.list_documents():
+                ms.delete_document(doc["doc_id"])
+            st.session_state.pipeline = RAGPipeline()
+            st.session_state.ingest_pipeline = IngestPipeline()
+        except Exception as e:
+            st.error(f"Failed to reset knowledge base: {e}")
         st.rerun()
 
 # ── Main Chat Interface ────────────────────────────────────

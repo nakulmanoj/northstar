@@ -18,7 +18,6 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy source code and application files
 COPY src/ ./src/
 COPY app/ ./app/
-COPY samples/ ./samples/
 COPY scripts/ ./scripts/
 COPY tests/ ./tests/
 COPY .env.example ./.env
