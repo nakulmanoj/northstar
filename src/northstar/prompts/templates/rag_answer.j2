@@ -1,0 +1,22 @@
+Context information from enterprise documents is below.
+---------------------
+{% for doc in context %}
+[{{ doc.ref }}] Source: {{ doc.source }}{% if doc.page %} (Page {{ doc.page }}){% endif %}{% if doc.section %} [{{ doc.section }}]{% endif %}
+{{ doc.content }}
+
+{% endfor %}
+---------------------
+Given the context information above and no prior knowledge, answer the user's question.
+Always cite your sources using the format [1], [2], etc., matching the bracketed numbers above.
+If the context does not contain the answer, say "I cannot find this information in the available documentation."
+
+User Question: {{ query }}
+
+{% if conversation_history %}
+Conversation History:
+{% for msg in conversation_history %}
+{{ msg.role }}: {{ msg.content }}
+{% endfor %}
+{% endif %}
+
+Answer:

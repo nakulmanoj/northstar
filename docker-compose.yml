@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    command: uvicorn northstar.api.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+      - UPLOAD_DIR=/app/data/uploads
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+    restart: unless-stopped
+
+  ui:
+    build: .
+    command: streamlit run app/main.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - API_HOST=api
+      - API_PORT=8000
+    volumes:
+      - ./data:/app/data
+      - ./app:/app/app
+      - ./src:/app/src
+    depends_on:
+      - api
+    restart: unless-stopped

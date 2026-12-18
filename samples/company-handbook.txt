@@ -1,0 +1,83 @@
+# Acme Corp Employee Handbook
+## Version 3.2 — Effective January 2025
+
+### 1. Company Overview
+
+Acme Corp is a global technology company founded in 2010, headquartered in San Francisco, California. We specialize in enterprise software solutions, cloud infrastructure, and artificial intelligence products. Our mission is to empower businesses with intelligent automation.
+
+### 2. Remote Work Policy
+
+Acme Corp supports a hybrid work model. Employees may work remotely up to 3 days per week, subject to manager approval. Fully remote arrangements are available for roles that do not require on-site presence, pending VP-level approval.
+
+Remote work expectations:
+- Maintain core hours of 10:00 AM to 3:00 PM in your local timezone
+- Attend all scheduled meetings via video with camera on
+- Respond to messages within 2 hours during core hours
+- Ensure a stable internet connection (minimum 50 Mbps)
+- Use company-approved VPN for all work activities
+
+### 3. Leave Policy
+
+#### 3.1 Paid Time Off (PTO)
+- All full-time employees receive 20 days of PTO per year
+- PTO accrues at 1.67 days per month
+- Unused PTO carries over up to a maximum of 10 days
+- PTO requests must be submitted at least 2 weeks in advance for absences longer than 3 days
+
+#### 3.2 Sick Leave
+- 10 paid sick days per year
+- No carryover — unused sick days reset on January 1
+- A doctor's note is required for absences exceeding 3 consecutive days
+
+#### 3.3 Parental Leave
+- Primary caregivers: 16 weeks paid leave
+- Secondary caregivers: 8 weeks paid leave
+- Must be taken within 12 months of birth or adoption
+
+### 4. Expense & Reimbursement Policy
+
+#### 4.1 Travel Expenses
+- Domestic flights: Economy class for flights under 6 hours; business class for longer flights
+- Hotels: Up to $250/night for domestic travel, $350/night for international
+- Meals: Up to $75/day for domestic, $100/day for international
+- All expenses must be submitted within 30 days with receipts
+
+#### 4.2 Home Office Setup
+- New employees receive a one-time $1,500 home office stipend
+- Annual $500 refresh budget for equipment upgrades
+- Ergonomic assessments available upon request
+
+### 5. Performance Reviews
+
+Performance reviews are conducted bi-annually in June and December. The process includes:
+1. Self-assessment (employee completes a structured form)
+2. Peer feedback (minimum 3 peers selected by employee and manager)
+3. Manager evaluation and rating
+4. Calibration across department
+5. One-on-one feedback session
+
+Rating scale:
+- Exceptional (5): Consistently exceeds all expectations
+- Exceeds (4): Frequently exceeds expectations
+- Meets (3): Consistently meets expectations
+- Developing (2): Partially meets expectations
+- Needs Improvement (1): Does not meet expectations
+
+### 6. Security & Data Protection
+
+All employees must:
+- Complete annual security awareness training
+- Use multi-factor authentication on all company accounts
+- Report suspected security incidents to security@acme.com within 1 hour
+- Never share credentials or access tokens
+- Encrypt all sensitive data at rest and in transit
+- Follow the principle of least privilege for system access
+
+### 7. Refund Policy for Enterprise Customers
+
+Enterprise customers are eligible for a full refund within 90 days of purchase. After 90 days, a prorated refund is available based on the remaining contract duration. Refund requests must be submitted through the account manager or via support@acme.com.
+
+Refund processing:
+- Standard refund: 10-15 business days
+- Expedited refund (with manager approval): 3-5 business days
+- Credits may be applied to future purchases instead of cash refund
