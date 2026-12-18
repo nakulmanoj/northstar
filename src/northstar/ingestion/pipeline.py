@@ -37,7 +37,7 @@ class IngestPipeline:
             Dict with ``document_id``, ``chunks_created``, ``status``.
         """
         file_path = Path(file_path)
-        logger.info("▶ Ingesting %s", file_path.name)
+        logger.info("Ingesting %s", file_path.name)
 
         # 1 — Parse
         documents = parse(file_path)
@@ -77,7 +77,7 @@ class IngestPipeline:
         )
 
         logger.info(
-            "✔ Ingested %s → %d chunks (doc_id=%s)",
+            "Ingested %s -> %d chunks (doc_id=%s)",
             file_path.name,
             len(chunks),
             doc_id[:8],

@@ -4,7 +4,7 @@ NorthStar is an enterprise-grade Retrieval-Augmented Generation (RAG) system wit
 
 ---
 
-## 🌟 Architecture & Key Capabilities
+## Architecture & Key Capabilities
 
 - **Multi-Format Ingestion**: Unstructured & structured document parsing (`PDF`, `DOCX`, `HTML`, `TXT`, `CSV`, `JSON`, `Markdown`) via PyMuPDF and Unstructured.
 - **Semantic & Recursive Chunking**: Configurable chunk size and overlap with full metadata propagation (source, page, section, doc_id).
@@ -23,7 +23,7 @@ NorthStar is an enterprise-grade Retrieval-Augmented Generation (RAG) system wit
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Prerequisites
 - Python 3.12+
@@ -46,7 +46,7 @@ Set `GOOGLE_API_KEY` in `.env` to enable `gemini-3.5-flash-lite` and `gemini-emb
 
 ---
 
-## 🖥️ Running the Application
+## Running the Application
 
 ### Option A: Streamlit UI
 Launch the interactive enterprise chat application:
@@ -64,7 +64,7 @@ Interactive OpenAPI documentation is available at **http://localhost:8000/docs**
 
 ---
 
-## 📊 Automated Evaluation Suite
+## Automated Evaluation Suite
 
 Run the built-in evaluation runner against the golden QA dataset:
 ```powershell
@@ -83,7 +83,7 @@ Target evaluation metrics:
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 
 Execute the automated test suite with pytest:
 ```powershell
@@ -92,7 +92,7 @@ pytest tests/ -v
 
 ---
 
-## 🐳 Docker Deployment
+## Docker Deployment
 
 Run the complete multi-container stack (API + Streamlit UI):
 ```bash

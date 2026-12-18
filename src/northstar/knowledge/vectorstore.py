@@ -136,7 +136,7 @@ class VectorStore:
         return self._collection.count()
 
     def reset(self) -> None:
-        """Drop and recreate the collection (⚠ destructive)."""
+        """Drop and recreate the collection (destructive)."""
         self._client.delete_collection(self._settings.chroma_collection_name)
         self._collection = self._client.get_or_create_collection(
             name=self._settings.chroma_collection_name,

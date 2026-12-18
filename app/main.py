@@ -29,7 +29,6 @@ from northstar.rag.pipeline import RAGPipeline  # noqa: E402
 # Page configuration
 st.set_page_config(
     page_title="NorthStar — Enterprise GenAI Assistant",
-    page_icon="⭐",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -89,18 +88,18 @@ def get_stats():
 
 # ── Sidebar ────────────────────────────────────────────────
 with st.sidebar:
-    st.title("⭐ NorthStar Control")
+    st.title("NorthStar Control")
     st.caption("Enterprise RAG & Grounded Knowledge")
 
     chunk_count, doc_count = get_stats()
-    st.markdown("### 📊 Knowledge Repository")
+    st.markdown("### Knowledge Repository")
     col1, col2 = st.columns(2)
     col1.metric("Documents", doc_count)
     col2.metric("Chunks", chunk_count)
 
     st.divider()
 
-    st.markdown("### 📥 Document Ingestion")
+    st.markdown("### Document Ingestion")
     uploaded_files = st.file_uploader(
         "Upload enterprise documents",
         type=[ext.replace(".", "") for ext in SUPPORTED_EXTENSIONS],
@@ -132,7 +131,7 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    st.markdown("### ⚙️ Pipeline Configuration")
+    st.markdown("### Pipeline Configuration")
     top_k = st.slider("Retrieved Chunks (top-k)", min_value=1, max_value=15, value=5)
     use_hybrid = st.toggle("Hybrid Search (Vector + BM25)", value=True)
     mask_pii = st.toggle("PII Masking & Anonymization", value=True)
@@ -155,7 +154,7 @@ with st.sidebar:
 
 # ── Main Chat Interface ────────────────────────────────────
 st.markdown(
-    '<div class="main-header">⭐ NorthStar GenAI Knowledge Assistant</div>',
+    '<div class="main-header">NorthStar GenAI Knowledge Assistant</div>',
     unsafe_allow_html=True,
 )
 st.markdown(
@@ -169,7 +168,7 @@ for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
         if "citations" in msg and msg["citations"]:
-            with st.expander(f"📚 Verified Sources ({len(msg['citations'])})", expanded=False):
+            with st.expander(f"Verified Sources ({len(msg['citations'])})", expanded=False):
                 for c in msg["citations"]:
                     page_info = f" | Page {c['page']}" if c.get("page") else ""
                     st.markdown(
@@ -184,7 +183,7 @@ for msg in st.session_state.messages:
         if "metadata" in msg:
             meta = msg["metadata"]
             st.caption(
-                f"⚡ {meta.get('latency_ms', 0)} ms | "
+                f"{meta.get('latency_ms', 0)} ms | "
                 f"Grounding Score: {meta.get('grounding_score', 0):.0%} | "
                 f"Model: {meta.get('model', 'gemini-3.5-flash-lite')}"
             )
@@ -214,7 +213,7 @@ if prompt := st.chat_input(chat_placeholder):
 
         # Show guardrail warnings if present
         if response.guardrail_warnings:
-            st.warning(f"🛡️ Guardrail alert: {', '.join(response.guardrail_warnings)}")
+            st.warning(f"Guardrail alert: {', '.join(response.guardrail_warnings)}")
 
         # Render answer
         st.markdown(response.answer)
@@ -222,7 +221,7 @@ if prompt := st.chat_input(chat_placeholder):
         # Render citations
         citations_data = []
         if response.citations:
-            with st.expander(f"📚 Verified Sources ({len(response.citations)})", expanded=True):
+            with st.expander(f"Verified Sources ({len(response.citations)})", expanded=True):
                 for c in response.citations:
                     page_info = f" | Page {c.page}" if c.page else ""
                     st.markdown(
@@ -245,7 +244,7 @@ if prompt := st.chat_input(chat_placeholder):
 
         # Metadata caption
         st.caption(
-            f"⚡ {response.latency_ms} ms | "
+            f"{response.latency_ms} ms | "
             f"Grounding Score: {response.grounding_score:.0%} | "
             f"Model: {response.model} | "
             f"Trace: {response.trace_id[:8]}"
