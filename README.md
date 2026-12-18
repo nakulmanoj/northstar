@@ -8,7 +8,7 @@ NorthStar is an enterprise-grade Retrieval-Augmented Generation (RAG) system wit
 
 - **Multi-Format Ingestion**: Unstructured & structured document parsing (`PDF`, `DOCX`, `HTML`, `TXT`, `CSV`, `JSON`, `Markdown`) via PyMuPDF and Unstructured.
 - **Semantic & Recursive Chunking**: Configurable chunk size and overlap with full metadata propagation (source, page, section, doc_id).
-- **Knowledge Repository**: ChromaDB vector store with cosine similarity, Gemini `text-embedding-004` (768-dim) with task-type hints (`RETRIEVAL_DOCUMENT` vs `RETRIEVAL_QUERY`), and an offline deterministic fallback.
+- **Knowledge Repository**: ChromaDB vector store with cosine similarity, Gemini `gemini-embedding-001` (768-dim) with task-type hints (`RETRIEVAL_DOCUMENT` vs `RETRIEVAL_QUERY`), and an offline deterministic fallback.
 - **Hybrid Retrieval**: Combines dense vector similarity with sparse BM25 lexical search using **Reciprocal Rank Fusion (RRF)** ($k=60$) and cross-encoder re-ranking.
 - **Citation Grounding**: Automated inline source attribution (`[1]`, `[2]`), claim-to-chunk provenance mapping, ungrounded claim flagging, and orphan citation removal.
 - **Enterprise Guardrails**:
@@ -27,25 +27,22 @@ NorthStar is an enterprise-grade Retrieval-Augmented Generation (RAG) system wit
 
 ### 1. Prerequisites
 - Python 3.12+
-- (Optional) Google AI Studio API key for live Gemini 2.5 Flash calls → [aistudio.google.com](https://aistudio.google.com) *(System automatically runs in offline/mock mode if no key is provided)*
+- Google Gemini API key (`GOOGLE_API_KEY`, optional — runs in offline fallback mode when unset)
 
 ### 2. Installation
 ```powershell
-# Create & activate virtual environment
 python -m venv .venv
 .\.venv\Scripts\activate
 
-# Install package with dependencies
 pip install -e ".[dev]"
 pip install streamlit
 ```
 
 ### 3. Configuration
-Copy the template and configure your environment:
 ```powershell
 copy .env.example .env
 ```
-Edit `.env` and set `GOOGLE_API_KEY=your_key` if using live Gemini.
+Set `GOOGLE_API_KEY` in `.env` to enable `gemini-3.5-flash-lite` and `gemini-embedding-001`.
 
 ---
 

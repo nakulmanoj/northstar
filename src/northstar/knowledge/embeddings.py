@@ -34,7 +34,7 @@ def _generate_mock_embedding(text: str, dim: int = 768) -> list[float]:
 
 
 class EmbeddingService:
-    """Wraps Gemini ``text-embedding-004`` with automatic batching.
+    """Wraps Gemini embedding models with automatic batching.
 
     Supports different *task types* so the same model produces
     optimised embeddings for documents vs. queries.

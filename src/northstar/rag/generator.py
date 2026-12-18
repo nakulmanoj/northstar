@@ -1,4 +1,4 @@
-"""LLM response generation with citation grounding using Gemini 2.5 Flash."""
+"""LLM response generation with citation grounding using Gemini."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ class GenerationResult:
 
 
 class Generator:
-    """Generates answers with citation grounding using Gemini 2.5 Flash."""
+    """Generates answers with citation grounding using Gemini."""
 
     def __init__(self, settings: Settings | None = None) -> None:
         self._settings = settings or get_settings()

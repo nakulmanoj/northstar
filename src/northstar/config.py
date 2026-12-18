@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     # ── API Keys ──────────────────────────────────────────
     google_api_key: str = ""
-    use_mock_providers: bool = False  # Set to True or auto-detected if key is missing/dummy
+    use_mock_providers: bool = False
 
     # ── Models ────────────────────────────────────────────
     embedding_model: str = "gemini-embedding-001"
