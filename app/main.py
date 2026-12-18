@@ -1,5 +1,6 @@
 """NorthStar — Streamlit Enterprise Knowledge Assistant Interface."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -9,6 +10,14 @@ if str(root_dir / "src") not in sys.path:
     sys.path.insert(0, str(root_dir / "src"))
 
 import streamlit as st  # noqa: E402
+
+# Forward top-level Streamlit Secrets to env vars so pydantic-settings reads them
+try:
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, str) and _k not in os.environ:
+            os.environ[_k] = _v
+except Exception:
+    pass
 
 from northstar.config import get_settings  # noqa: E402
 from northstar.ingestion.parsers import SUPPORTED_EXTENSIONS  # noqa: E402
@@ -68,6 +77,17 @@ if "pipeline" not in st.session_state:
     st.session_state.pipeline = RAGPipeline()
 if "ingest_pipeline" not in st.session_state:
     st.session_state.ingest_pipeline = IngestPipeline()
+
+# Auto-seed sample documents on fresh deployments
+if "seeded" not in st.session_state:
+    st.session_state.seeded = True
+    try:
+        if VectorStore().count() == 0:
+            samples_dir = root_dir / "samples"
+            if samples_dir.exists():
+                st.session_state.ingest_pipeline.ingest_directory(samples_dir)
+    except Exception:
+        pass
 
 # Helper stats functions
 def get_stats():
